@@ -16,7 +16,12 @@
 - Tokens are in the `@theme` block of `src/styles/global.css`. Use the Tailwind classes they create (`ink-*`, `brand-*`, `sun-*`, `cream`). Do not write raw hex colours in components.
 - Fonts: Nanum Gothic 800, uppercase, for headings (`.hd`). Nunito Sans for body.
 - Brand colours: Resolution Blue (`brand`) and Sun gold (`sun`), on white and cream.
-- Reuse the shared components in `src/components` (Button, TagPill, cards, SectionHeading) before making new ones.
+- Reuse the shared components in `src/components` (Button, Stamp, cards, SectionHeading) before making new ones.
+- White space does the framing: use `mt-section` between sections and `mt-group` inside them. No gradients on panels, no shadows, few boxes.
+- Navy is for lines, text and small solid areas. Gold is for fields, offset layers and main buttons. Keep the two balanced.
+- Stamps label the kind of work (`Stamp`, `src/data/stamps.ts`). Icons come from Phosphor. The worn artwork is made by `scripts/build-stamps.cjs`; do not draw the wear live in the browser.
+- Never put a stamp, ring or wear on or over a person in a photo.
+- Text sizes: `text-sm`, `text-base`, `text-lg`, `text-2xl`, `.hd-section`, `.hd-display`. Do not add in-between sizes.
 - If a rule is missing, ask before inventing one.
 
 ## Content and Sanity
