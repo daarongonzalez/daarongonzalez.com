@@ -16,26 +16,26 @@ if (!post) {
 <Layout title={post.title} description={post.seoDescription ?? post.excerpt ?? post.title}>
   <a href="/blog" class="mt-2 inline-block text-sm font-bold">← Back to blog</a>
 
-  <article class="mt-4">
-    <div class="bento overflow-hidden">
+  <article class="mx-auto mt-10 max-w-[760px]">
+    <div class="overflow-hidden rounded-2xl">
       {post.coverImage ? (
         <img
           src={urlFor(post.coverImage).width(1200).height(640).url()}
           alt={post.title}
-          class="h-[320px] w-full object-cover"
+          class="aspect-video w-full object-cover"
         />
       ) : (
-        <ImagePlaceholder label={post.title} className="h-[320px]" />
+        <ImagePlaceholder label={post.title} className="aspect-video" />
       )}
     </div>
-    <div class="mt-6 flex flex-col gap-3">
+    <div class="mt-10 flex flex-col gap-4">
       {post.category && <span class="tag-pill w-fit bg-sun-lighter text-sun-darker">{post.category}</span>}
-      <h1 class="hd text-[38px] leading-tight">{post.title}</h1>
-      <div class="text-[13px] text-ink-base">
+      <h1 class="hd hd-section m-0">{post.title}</h1>
+      <div class="text-sm text-ink-dark">
         {formatDate(post.publishedAt)} · {estimateReadTime(post.body as never)}
       </div>
     </div>
-    <div class="bento mt-6 bg-cream p-10">
+    <div class="mt-10">
       <PortableText value={post.body} />
     </div>
   </article>

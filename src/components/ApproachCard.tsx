@@ -5,9 +5,9 @@ interface ApproachCardProps {
 
 export default function ApproachCard({ title, description }: ApproachCardProps) {
   return (
-    <div className="bento flex flex-col gap-2.5 bg-cream p-8">
-      <div className="hd text-lg">{title}</div>
-      <p className="m-0 text-[14.5px] leading-relaxed text-ink-dark">{description}</p>
+    <div className="flex flex-col gap-3">
+      <h3 className="hd m-0 text-2xl leading-tight">{title}</h3>
+      <p className="m-0 max-w-[620px] text-lg leading-relaxed text-ink-dark">{description}</p>
     </div>
   );
 }

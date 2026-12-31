@@ -12,6 +12,7 @@ Personal portfolio for D'Aaron Gonzalez — built with [Astro](https://astro.bui
 
 ```
 src/
+  assets/         images, including the finished ink stamps
   components/     shared React components (Button, cards, Nav, Footer, icons, ...)
   data/           site content — projects, blog posts, events, nav links
   layouts/        base page Layout.astro
@@ -30,3 +31,4 @@ Images are currently placeholders (`ImagePlaceholder` component) — real photos
 | `npm run build`     | Build production site to `./dist/`          |
 | `npm run preview`   | Preview the production build locally        |
 | `npm run check`     | Type-check `.astro` files                   |
+| `node scripts/build-stamps.cjs` | Redraw the ink stamps (needs Playwright; see the note in the file) |

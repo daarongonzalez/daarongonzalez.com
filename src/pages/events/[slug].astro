@@ -18,30 +18,30 @@ const isPast = event.status === "past";
 <Layout title={event.title} description={event.description ?? event.title}>
   <a href="/events" class="mt-2 inline-block text-sm font-bold">← Back to events</a>
 
-  <article class="mt-4">
-    <div class="bento overflow-hidden">
+  <article class="mx-auto mt-10 max-w-[760px]">
+    <div class="overflow-hidden rounded-2xl">
       {event.coverImage ? (
         <img
           src={urlFor(event.coverImage).width(1200).height(640).url()}
           alt={event.title}
-          class="h-[320px] w-full object-cover"
+          class="aspect-video w-full object-cover"
         />
       ) : (
-        <ImagePlaceholder label={event.title} className="h-[320px]" />
+        <ImagePlaceholder label={event.title} className="aspect-video" />
       )}
     </div>
-    <div class="mt-6 flex flex-col gap-3">
-      <h1 class="hd text-[38px] leading-tight">{event.title}</h1>
-      <div class="text-[13px] text-ink-base">
+    <div class="mt-10 flex flex-col gap-4">
+      <h1 class="hd hd-section m-0">{event.title}</h1>
+      <div class="text-sm text-ink-dark">
         {formatDate(event.startsAt)}{event.location ? ` · ${event.location}` : ""}
       </div>
     </div>
-    <div class="bento mt-6 bg-cream p-10">
-      <p class="m-0 text-base leading-relaxed text-ink-dark">{event.description}</p>
+    <div class="mt-8">
+      <p class="m-0 text-lg leading-relaxed text-ink-dark">{event.description}</p>
     </div>
     {!isPast && (
-      <div class="mt-6">
-        <Button href={event.lumaUrl} variant="primary" target="_blank" rel="noopener noreferrer">
+      <div class="mt-10">
+        <Button href={event.lumaUrl} variant="accent" target="_blank" rel="noopener noreferrer">
           Register on Luma
         </Button>
       </div>

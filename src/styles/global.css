@@ -36,20 +36,10 @@
   /* Type */
   --font-heading: "Nanum Gothic", sans-serif;
   --font-body: "Nunito Sans", sans-serif;
-}
 
-/* Registered so the wash stops can interpolate; without this the hover deepen
-   would jump rather than bleed. */
-@property --wash-top {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: #ccd3e3;
-}
-
-@property --wash-bottom {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: #e5e9f1;
+  /* Space between sections. Wide on purpose: white space does the framing. */
+  --spacing-section: clamp(88px, 12vw, 168px);
+  --spacing-group: clamp(56px, 7vw, 96px);
 }
 
 @layer base {
@@ -92,11 +82,26 @@
     }
   }
 
+  /* Headings. With text-sm, text-base, text-lg and text-2xl, these are the only
+     text sizes the site uses. */
+  .hd-display {
+    font-size: clamp(40px, 5.6vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .hd-section {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
   /* Card base — hairline border, grows radius on hover */
   .bento {
     border: 1px solid rgba(25, 25, 25, 0.15);
     border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(25, 25, 25, 0.07);
     transition: border-radius 0.35s ease;
   }
 
@@ -107,27 +112,6 @@
   /* Hero card is exempt from the hover radius grow */
   .bento-hero:hover {
     border-radius: 16px;
-  }
-
-  /* Bokashi — the graduated ink wash a printer pulls by hand across one block.
-     Replaces flat fills on the large navy panels. */
-  .bokashi-cool {
-    background-image: linear-gradient(
-      180deg,
-      var(--color-brand-darker) 0%,
-      var(--color-brand-base) 55%,
-      var(--color-brand-light) 100%
-    );
-  }
-
-  /* The warm Red Fuji variant — one featured surface at a time, never two */
-  .bokashi-warm {
-    background-image: linear-gradient(
-      180deg,
-      var(--color-sun-dark) 0%,
-      var(--color-sun-base) 55%,
-      var(--color-sun-lighter) 100%
-    );
   }
 
   /* Stipple — shade carried by dot density, the way the print's tree lines are
@@ -142,26 +126,6 @@
     background-size: 7px 7px;
     -webkit-mask-image: linear-gradient(180deg, var(--color-ink-darkest) 0%, transparent 92%);
     mask-image: linear-gradient(180deg, var(--color-ink-darkest) 0%, transparent 92%);
-  }
-
-  /* Display numerals printed as a graduated wash rather than drawn as outline.
-     The stops themselves deepen on hover — fading a navy wash out with opacity
-     instead would desaturate it to grey against the cream. */
-  .numeral-wash {
-    --wash-top: var(--color-brand-lighter);
-    --wash-bottom: var(--color-brand-lightest);
-    background-image: linear-gradient(180deg, var(--wash-top) 0%, var(--wash-bottom) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transition:
-      --wash-top 0.45s ease-out,
-      --wash-bottom 0.45s ease-out;
-  }
-
-  .group:hover .numeral-wash {
-    --wash-top: var(--color-brand-darker);
-    --wash-bottom: var(--color-brand-light);
   }
 
   /* Brush rule — a filled outline with a real width profile, generated at
@@ -183,7 +147,7 @@
     padding: 14px 28px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 16px;
     cursor: pointer;
     border: 2px solid transparent;
     transition:
@@ -196,23 +160,24 @@
   }
 
   .tag-pill {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
-    padding: 5px 12px;
+    padding: 4px 12px;
     border-radius: 999px;
   }
 }
 
 @layer components {
-  /* Playlist card vinyl. Grooves are drawn rather than imaged so the disc
-     stays crisp at any size and costs no request. */
+  /* A worn block of gold ink behind one word. */
+  .ink-highlight {
+    display: inline-block;
+    margin: 0.06em 0 0 -0.16em;
+    padding: 0.1em 0.16em 0.04em;
+    background: url("../assets/images/stamps/ink-highlight.webp") center / 100% 100% no-repeat;
+  }
+
+  /* The record on the playlist tile, turned while a clip plays. */
   .playlist-disc {
-    position: relative;
-    background-image: repeating-radial-gradient(
-      circle at center,
-      rgba(247, 241, 227, 0.14) 0 1px,
-      transparent 1px 6px
-    );
     animation: spin360 7s linear infinite;
   }
 }

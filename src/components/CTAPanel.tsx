@@ -5,37 +5,17 @@ interface CTAPanelProps {
   description: string;
   buttonLabel: string;
   buttonHref: string;
-  tone?: "navy" | "cream";
-  padding?: string;
-  headingClassName?: string;
-  descriptionClassName?: string;
 }
 
-export default function CTAPanel({
-  title,
-  description,
-  buttonLabel,
-  buttonHref,
-  tone = "navy",
-  padding = "p-11",
-  headingClassName = "text-2xl",
-  descriptionClassName = "text-[15px]",
-}: CTAPanelProps) {
-  const isNavy = tone === "navy";
-
+/** Closing invitation. Open on white, so the gold button is the only thing to land on. */
+export default function CTAPanel({ title, description, buttonLabel, buttonHref }: CTAPanelProps) {
   return (
-    <div
-      className={`bento flex flex-wrap items-center justify-between gap-6 ${padding} ${
-        isNavy ? "bg-brand-base text-white" : "bg-cream text-ink-darker"
-      }`}
-    >
-      <div className="flex flex-col gap-2">
-        <div className={`hd ${headingClassName}`}>{title}</div>
-        <p className={`m-0 max-w-[420px] leading-relaxed ${descriptionClassName} ${isNavy ? "text-brand-lighter" : "text-ink-dark"}`}>
-          {description}
-        </p>
+    <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-8">
+      <div className="flex max-w-[820px] flex-col gap-4">
+        <h2 className="hd hd-display m-0 text-brand-base">{title}</h2>
+        <p className="m-0 max-w-[480px] text-lg leading-relaxed text-ink-dark">{description}</p>
       </div>
-      <Button href={buttonHref} variant={isNavy ? "accent" : "primary"} className="px-[34px] py-4">
+      <Button href={buttonHref} variant="accent" className="px-9 py-4">
         {buttonLabel}
       </Button>
     </div>

@@ -18,11 +18,11 @@ export default function Nav({
 
   return (
     <nav className="relative flex items-center justify-between py-7">
-      <a href="/" className="hd text-xl text-brand-base">
+      <a href="/" className="hd text-lg text-brand-base">
         D&apos;AARON GONZALEZ
       </a>
 
-      <div className="hidden items-center gap-9 text-[15px] font-bold md:flex">
+      <div className="hidden items-center gap-9 text-base font-bold md:flex">
         {navLinks.map((link) => (
           <a
             key={link.href}
@@ -35,7 +35,7 @@ export default function Nav({
       </div>
 
       <div className="hidden md:block">
-        <Button href={bookingUrl} variant="primary">
+        <Button href={bookingUrl} variant="accent">
           Book a Call
         </Button>
       </div>
@@ -57,7 +57,7 @@ export default function Nav({
       </button>
 
       {open && (
-        <div className="bento absolute inset-x-5 top-24 z-20 flex flex-col gap-5 bg-cream p-6 md:hidden">
+        <div className="bento absolute inset-x-5 top-24 z-20 flex flex-col gap-5 bg-white p-6 md:hidden">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -68,7 +68,7 @@ export default function Nav({
               {link.label}
             </a>
           ))}
-          <Button href={bookingUrl} variant="primary" className="justify-center">
+          <Button href={bookingUrl} variant="accent" className="justify-center">
             Book a Call
           </Button>
         </div>

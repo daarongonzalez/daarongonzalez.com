@@ -13,14 +13,14 @@ export function ProblemSolution({
   solution: string;
 }) {
   return (
-    <section className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-      <div className="bento flex flex-col gap-2.5 bg-sun-lightest p-9">
-        <div className="hd text-[13px] text-sun-dark">{problemLabel}</div>
-        <p className="m-0 text-[15.5px] leading-relaxed text-ink-darker">{problem}</p>
+    <section className="mt-6 grid grid-cols-1 overflow-hidden rounded-2xl md:grid-cols-2">
+      <div className="flex flex-col gap-4 bg-sun-base p-8 sm:p-12">
+        <h2 className="hd m-0 text-lg text-brand-base">{problemLabel}</h2>
+        <p className="m-0 text-base leading-relaxed">{problem}</p>
       </div>
-      <div className="bento flex flex-col gap-2.5 bg-brand-lightest p-9">
-        <div className="hd text-[13px] text-brand-dark">{solutionLabel}</div>
-        <p className="m-0 text-[15.5px] leading-relaxed text-ink-darker">{solution}</p>
+      <div className="flex flex-col gap-4 bg-brand-base p-8 text-white sm:p-12">
+        <h2 className="hd m-0 text-lg text-sun-base">{solutionLabel}</h2>
+        <p className="m-0 text-base leading-relaxed">{solution}</p>
       </div>
     </section>
   );
@@ -43,7 +43,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
               className="block h-auto w-full object-contain"
               style={{ aspectRatio: String(image.aspectRatio) }}
             />
-            <figcaption className="border-t border-ink-lighter px-4 py-3 text-[13px] text-ink-dark">
+            <figcaption className="border-t border-ink-lighter px-4 py-3 text-sm text-ink-dark">
               {image.label}
             </figcaption>
           </figure>
@@ -77,12 +77,12 @@ export function PhotoStrip({ photos }: { photos: CaseStudyPhoto[] }) {
         {photos.map((photo, i) => (
           <figure
             key={photo.src}
-            className={`bento m-0 overflow-hidden bg-cream ${i < wideCount ? "lg:col-span-3" : "lg:col-span-2"} ${
+            className={`bento m-0 overflow-hidden bg-white ${i < wideCount ? "lg:col-span-3" : "lg:col-span-2"} ${
               n % 2 === 1 && i === 0 ? "sm:col-span-2" : ""
             }`}
           >
             <img src={photo.src} alt={photo.alt} loading="lazy" className="block aspect-[4/3] w-full object-cover" />
-            {photo.caption && <figcaption className="px-4 py-3 text-[13px] text-ink-dark">{photo.caption}</figcaption>}
+            {photo.caption && <figcaption className="px-4 py-3 text-sm text-ink-dark">{photo.caption}</figcaption>}
           </figure>
         ))}
       </div>
@@ -92,14 +92,14 @@ export function PhotoStrip({ photos }: { photos: CaseStudyPhoto[] }) {
   return (
     <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
       {photos.map((photo) => (
-        <figure key={photo.src} className="bento m-0 mb-6 break-inside-avoid overflow-hidden bg-cream">
+        <figure key={photo.src} className="bento m-0 mb-6 break-inside-avoid overflow-hidden bg-white">
           <img
             src={photo.src}
             alt={photo.alt}
             loading="lazy"
             className={`block w-full object-cover ${photo.orientation === "portrait" ? "aspect-[3/4]" : "aspect-[4/3]"}`}
           />
-          {photo.caption && <figcaption className="px-4 py-3 text-[13px] text-ink-dark">{photo.caption}</figcaption>}
+          {photo.caption && <figcaption className="px-4 py-3 text-sm text-ink-dark">{photo.caption}</figcaption>}
         </figure>
       ))}
     </div>
@@ -110,16 +110,16 @@ export function ResultsStrip({ results, note }: { results: ProjectStat[]; note?:
   // Up to three stats keep the original single row; four or more wrap two across, then four.
   const columns = results.length > 3 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3";
   return (
-    <section className="mt-6">
-      <div className={`bento grid ${columns} gap-6 bg-brand-base p-10 text-center text-white`}>
+    <section className="mt-section" aria-label="Results">
+      <div className={`grid ${columns} gap-10`}>
         {results.map((stat) => (
           <div key={stat.label}>
-            <div className="hd text-[34px] normal-case text-sun-base">{stat.value}</div>
-            <div className="mt-1 text-[13px] text-brand-lighter">{stat.label}</div>
+            <div className="hd hd-section normal-case text-brand-base">{stat.value}</div>
+            <div className="mt-2 text-base text-ink-dark">{stat.label}</div>
           </div>
         ))}
         {note && (
-          <p className="col-span-full m-0 border-t border-brand-light pt-5 text-[13px] leading-relaxed text-brand-lighter">
+          <p className="col-span-full m-0 max-w-[760px] text-sm leading-relaxed text-ink-dark">
             {note}
           </p>
         )}
@@ -131,10 +131,10 @@ export function ResultsStrip({ results, note }: { results: ProjectStat[]; note?:
 export function PrevNextNav({ previous, next }: { previous?: Project; next?: Project }) {
   if (!previous && !next) return null;
   return (
-    <section className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <section className="mt-section grid grid-cols-1 gap-6 sm:grid-cols-2">
       {previous ? (
-        <a href={`/work/${previous.slug}`} className="bento flex flex-col gap-1 bg-cream p-6 text-inherit no-underline">
-          <div className="text-xs font-bold text-ink-base">← PREVIOUS</div>
+        <a href={`/work/${previous.slug}`} className="bento flex flex-col gap-1 bg-white p-6 text-inherit no-underline">
+          <div className="text-sm font-bold text-ink-dark">← Previous</div>
           <div className="hd text-lg">{previous.title}</div>
         </a>
       ) : (
@@ -143,9 +143,9 @@ export function PrevNextNav({ previous, next }: { previous?: Project; next?: Pro
       {next ? (
         <a
           href={`/work/${next.slug}`}
-          className="bento flex flex-col items-end gap-1 bg-cream p-6 text-right text-inherit no-underline"
+          className="bento flex flex-col items-end gap-1 bg-white p-6 text-right text-inherit no-underline"
         >
-          <div className="text-xs font-bold text-ink-base">NEXT →</div>
+          <div className="text-sm font-bold text-ink-dark">Next →</div>
           <div className="hd text-lg">{next.title}</div>
         </a>
       ) : (

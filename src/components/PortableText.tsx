@@ -40,7 +40,7 @@ export function BodyImage({ value }: { value: BodyImageValue }) {
         style={wide && ratio ? { aspectRatio: String(ratio) } : undefined}
       />
       {value.caption && (
-        <figcaption className="border-t border-ink-lighter px-5 py-3 text-[13px] text-ink-dark">{value.caption}</figcaption>
+        <figcaption className="border-t border-ink-lighter px-5 py-3 text-sm text-ink-dark">{value.caption}</figcaption>
       )}
     </figure>
   );
@@ -55,13 +55,13 @@ const components: PortableTextComponents = {
     ),
   },
   block: {
-    normal: ({ children }) => <p className="mb-4 text-base leading-relaxed text-ink-dark">{children}</p>,
+    normal: ({ children }) => <p className="mb-5 text-lg leading-relaxed text-ink-dark">{children}</p>,
     h2: ({ children }) => <h2 className="hd mb-3 mt-8 text-2xl">{children}</h2>,
     h3: ({ children }) => <h3 className="hd mb-2 mt-6 text-xl">{children}</h3>,
   },
   list: {
-    bullet: ({ children }) => <ul className="mb-4 list-disc pl-6">{children}</ul>,
-    number: ({ children }) => <ol className="mb-4 list-decimal pl-6">{children}</ol>,
+    bullet: ({ children }) => <ul className="mb-5 list-disc space-y-1.5 pl-6 text-lg leading-relaxed text-ink-dark">{children}</ul>,
+    number: ({ children }) => <ol className="mb-5 list-decimal space-y-1.5 pl-6 text-lg leading-relaxed text-ink-dark">{children}</ol>,
   },
   marks: {
     link: ({ children, value }) => (
