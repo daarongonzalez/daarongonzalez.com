@@ -179,3 +179,23 @@ export async function getWorkFeed({ featured = false } = {}): Promise<WorkItem[]
     pick(allPhotos).map((photo) => ({ kind: "photo" as const, photo })),
   ]);
 }
+
+/** Rough height of a feed entry as a share of its column width: the image, plus the text under it. */
+function entryHeight(item: WorkItem): number {
+  const caption = 0.3;
+  if (item.kind === "project") return 9 / 16 + caption;
+  if (item.kind === "workshop") return 1 / (item.workshop.aspectRatio ?? 1024 / 366) + caption;
+  return (item.photo.orientation === "portrait" ? 4 / 3 : 3 / 4) + caption;
+}
+
+/** Splits the feed into two columns of similar height, keeping the order within each. */
+export function splitColumns(items: WorkItem[]): [WorkItem[], WorkItem[]] {
+  const columns: [WorkItem[], WorkItem[]] = [[], []];
+  const heights = [0, 0];
+  for (const item of items) {
+    const shorter = heights[1] < heights[0] ? 1 : 0;
+    columns[shorter].push(item);
+    heights[shorter] += entryHeight(item);
+  }
+  return columns;
+}

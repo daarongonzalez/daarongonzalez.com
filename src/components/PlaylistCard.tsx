@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { PlaylistData } from "@/lib/spotify";
+import record from "@/assets/images/stamps/record.webp";
 
 interface PlaylistCardProps {
   /** Null when Spotify could not be reached — the card links out instead. */
@@ -68,38 +69,27 @@ export default function PlaylistCard({
   };
 
   return (
-    // Deliberately not a .bento — this card keeps a flat radius on hover and
-    // carries no hairline border, so it reads as the one off-duty tile in the
-    // services row.
-    <div className="bokashi-cool relative flex min-h-[250px] flex-col gap-4 overflow-hidden rounded-2xl bg-brand-base p-6 text-cream shadow-[0_4px_20px_rgba(25,25,25,.07)]">
-      {/* The artwork carried across the whole card — blurred well past
-          recognition and blended into the navy, so it tints the field without
-          competing with the sleeve up front or costing the text its contrast. */}
-      {cover && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-40 mix-blend-soft-light blur-2xl"
-          style={{ backgroundImage: `url(${cover})` }}
-        />
-      )}
-
-      <div className="relative flex flex-1 flex-col gap-4">
-        {/* Vinyl assembly — sleeve in front, disc behind and to the right. */}
-        <div className="relative aspect-[1.56/1] w-full max-w-[200px]">
+    // The one navy tile in a row of gold ones. Deliberately not a .bento, so it
+    // keeps a flat radius on hover and reads as the off-duty tile.
+    <div className="flex flex-col overflow-hidden rounded-2xl bg-brand-base text-white">
+      {/* Sleeve in front, record behind and to the right. */}
+      <div className="flex h-[264px] items-center justify-center px-5">
+        <div className="relative aspect-[1.4/1] w-full max-w-[250px]">
           <div
-            className="playlist-disc-shift absolute left-[44%] top-[3%] h-[94%] w-[60%] transition-transform duration-500 ease-out"
-            style={{ transform: playing ? "translateX(14%)" : "translateX(0)" }}
+            className="playlist-disc-shift absolute right-0 top-0 h-full transition-transform duration-500 ease-out"
+            style={{ transform: playing ? "translateX(5%)" : "translateX(0)" }}
           >
-            <div
-              className="playlist-disc h-full w-full rounded-full border border-[rgba(247,241,227,.2)]"
+            <img
+              src={record.src}
+              width={record.width}
+              height={record.height}
+              alt=""
+              className="playlist-disc h-full w-auto max-w-none"
               style={{ animationPlayState: playing ? "running" : "paused" }}
-            >
-              <div className="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sun-base" />
-              <div className="absolute left-1/2 top-1/2 h-[7%] w-[7%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-base" />
-            </div>
+            />
           </div>
 
-          <div className="absolute left-0 top-0 aspect-square w-[64%] overflow-hidden rounded-md shadow-[0_10px_24px_rgba(0,0,0,.35)]">
+          <div className="absolute left-0 top-1/2 aspect-square w-[58%] -translate-y-1/2 overflow-hidden rounded-md border-4 border-white bg-white">
             {cover ? (
               <img
                 src={cover}
@@ -108,21 +98,25 @@ export default function PlaylistCard({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="h-full w-full bg-brand-dark" />
+              <div className="hd flex h-full items-center p-3 text-lg leading-[1.1] text-brand-base" aria-hidden="true">
+                {name}
+              </div>
             )}
           </div>
         </div>
+      </div>
 
-        <div className="hd text-xl leading-[1.05] text-sun-base">{name}</div>
+      <div className="flex flex-1 flex-col gap-5 px-6 pb-8 pt-6">
+        <h2 className="hd m-0 text-2xl leading-tight text-sun-base">{name}</h2>
 
-        <div className="mt-auto flex items-center gap-[11px]">
+        <div className="mt-auto flex items-center gap-3">
           {track ? (
             <button
               type="button"
               onClick={toggle}
               aria-label={playing ? `Pause ${track.title}` : `Play a clip of ${track.title}`}
               aria-pressed={playing}
-              className="flex h-[34px] w-[34px] flex-none cursor-pointer items-center justify-center rounded-full bg-sun-base text-xs text-ink-darker transition-transform duration-150 hover:scale-[1.07]"
+              className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-full bg-sun-base text-ink-darker transition-transform duration-150 hover:scale-[1.07]"
             >
               {playing ? <PauseIcon /> : <PlayIcon />}
             </button>
@@ -132,17 +126,17 @@ export default function PlaylistCard({
               target="_blank"
               rel="noreferrer"
               aria-label={`Open ${name} on Spotify`}
-              className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-sun-base text-xs text-ink-darker transition-transform duration-150 hover:scale-[1.07]"
+              className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-sun-base text-ink-darker transition-transform duration-150 hover:scale-[1.07]"
             >
               <PlayIcon />
             </a>
           )}
 
           <div className="min-w-0 flex-1">
-            <div className="mb-[5px] overflow-hidden text-ellipsis whitespace-nowrap text-xs font-bold">
+            <div className="mb-2 line-clamp-2 text-sm font-bold leading-snug">
               {trackLine}
             </div>
-            <div className="relative h-[3px] rounded-full bg-[rgba(247,241,227,.25)]">
+            <div className="relative h-[3px] rounded-full bg-white/25">
               <div
                 className="absolute bottom-0 left-0 top-0 rounded-full bg-sun-base transition-[width] duration-200 ease-linear"
                 style={{ width: `${progress}%` }}
@@ -159,21 +153,20 @@ export default function PlaylistCard({
   );
 }
 
-// Drawn icons rather than "▶" / "❚❚" text: iOS swaps those characters for its
-// colour emoji, so the button looked different on phones than on desktop.
+// Phosphor's play and pause, drawn inline rather than "▶" / "❚❚" text: iOS swaps
+// those characters for its colour emoji.
 function PlayIcon() {
   return (
-    <svg viewBox="0 0 12 12" aria-hidden="true" className="ml-[2px] h-3 w-3 fill-current">
-      <path d="M2.5 1.2v9.6c0 .5.5.8.9.5l7.4-4.8c.4-.3.4-.8 0-1L3.4.7c-.4-.3-.9 0-.9.5z" />
+    <svg viewBox="0 0 256 256" aria-hidden="true" className="h-5 w-5 fill-current">
+      <path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z" />
     </svg>
   );
 }
 
 function PauseIcon() {
   return (
-    <svg viewBox="0 0 12 12" aria-hidden="true" className="h-3 w-3 fill-current">
-      <rect x="2" y="1.5" width="3" height="9" rx="1" />
-      <rect x="7" y="1.5" width="3" height="9" rx="1" />
+    <svg viewBox="0 0 256 256" aria-hidden="true" className="h-5 w-5 fill-current">
+      <path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z" />
     </svg>
   );
 }

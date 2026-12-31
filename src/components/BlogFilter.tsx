@@ -24,9 +24,10 @@ export default function BlogFilter({ posts: gridPosts }: { posts: SanityPost[] }
           <button
             key={category}
             type="button"
+            aria-pressed={active === category}
             onClick={() => setActive(category)}
-            className={`bento cursor-pointer px-5 py-2.5 text-[13px] font-bold ${
-              active === category ? "bg-brand-base text-white" : "bg-cream text-ink-darker"
+            className={`cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-bold ${
+              active === category ? "border-brand-base bg-brand-base text-white" : "border-ink-lighter bg-white text-ink-darker"
             }`}
           >
             {category}
@@ -34,12 +35,12 @@ export default function BlogFilter({ posts: gridPosts }: { posts: SanityPost[] }
         ))}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2">
         {filtered.map((post) => (
           <BlogCard key={post._id} post={post} />
         ))}
         {filtered.length === 0 && (
-          <p className="col-span-full text-ink-base">No posts in this category yet.</p>
+          <p className="col-span-full text-ink-dark">No posts in this category yet.</p>
         )}
       </div>
     </div>

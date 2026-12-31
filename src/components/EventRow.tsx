@@ -11,16 +11,14 @@ export default function EventRow({ slug, title, date, variant = "upcoming" }: Ev
   const isPast = variant === "past";
   return (
     <div
-      className={`bento flex flex-wrap items-center justify-between gap-3 bg-cream px-7 ${
-        isPast ? "py-5 opacity-75" : "py-[22px]"
-      }`}
+      className="flex flex-wrap items-center justify-between gap-5 border-t border-ink-lighter py-7"
     >
       <div>
-        <div className={`hd ${isPast ? "text-base" : "text-[17px]"}`}>{title}</div>
-        <div className="mt-1 text-[13px] text-ink-base">{date}</div>
+        <h3 className="hd m-0 text-lg leading-tight">{title}</h3>
+        <div className="mt-1 text-sm text-ink-dark">{date}</div>
       </div>
       {isPast ? (
-        <a href={`/events/${slug}`} className="text-sm font-bold">
+        <a href={`/events/${slug}`} className="text-base font-bold">
           View recap →
         </a>
       ) : (

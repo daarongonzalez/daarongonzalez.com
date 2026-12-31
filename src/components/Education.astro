@@ -17,7 +17,7 @@ const { eyebrow, headingLines, body, linkLabel, linkHref } = Astro.props;
 /* All four assets are square. The two stacked lockups carry the section so they
    render large; the app icons render smaller to stay secondary to them.
    The icon art already has its own rounded corners baked in — a CSS radius on
-   top of that clips into the colored field, so none is applied here. */
+   top of that would clip into the artwork, so none is applied here. */
 const logos = [
   { img: pluralsight, alt: "Pluralsight", shape: "lockup" },
   { img: madecraft, alt: "Madecraft", shape: "lockup" },
@@ -26,16 +26,14 @@ const logos = [
 ] as const;
 ---
 
-<!-- No section rail here on purpose — this block sits quieter than the
-     numbered sections around it. -->
-<section id="education" class="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
-  <div class="bento bokashi-cool flex flex-col gap-4 bg-brand-base p-8 sm:p-11">
-    <div class="text-[12.5px] font-bold uppercase tracking-[.2em] text-sun-base">{eyebrow}</div>
-    <div class="hd text-[38px] leading-[.94] text-cream">
-      {headingLines.map((line) => (<>{line}<br /></>))}
-    </div>
-    <p class="m-0 text-base leading-relaxed text-brand-lighter">{body}</p>
-    <a href={linkHref} class="mt-1 text-[14.5px] font-bold text-sun-base">{linkLabel}</a>
+<section id="education" class="mt-section grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-24">
+  <div class="flex flex-col gap-5">
+    <div class="text-sm font-bold text-brand-base">{eyebrow}</div>
+    <h2 class="hd hd-section m-0">
+      {headingLines.map((line, i) => (<>{i > 0 && <br />}{line}</>))}
+    </h2>
+    <p class="m-0 max-w-[520px] text-base leading-relaxed text-ink-dark">{body}</p>
+    <a href={linkHref} class="text-base font-bold">{linkLabel}</a>
   </div>
 
   <div class="grid grid-cols-2 place-items-center gap-x-12 gap-y-10 sm:gap-y-[52px]">

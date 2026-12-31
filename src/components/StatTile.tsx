@@ -5,9 +5,9 @@ interface StatTileProps {
 
 export default function StatTile({ value, label }: StatTileProps) {
   return (
-    <div className="flex-1 rounded-2xl bg-white/10 px-2 py-5 text-center">
-      <div className="hd text-3xl text-sun-base">{value}</div>
-      <div className="text-[13px] text-brand-lighter">{label}</div>
+    <div className="flex items-baseline gap-2.5">
+      <span className="hd text-4xl text-brand-base">{value}</span>
+      <span className="text-base">{label}</span>
     </div>
   );
 }
