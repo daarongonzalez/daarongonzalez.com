@@ -32,7 +32,7 @@
 
 ## Checks and deploy
 - `npm run check` and `npm run build` must pass before a push.
-- A push to `main` deploys to the `daarongonzalez` Worker through `.github/workflows/deploy.yml`.
+- A push to `main` deploys to the `daarongonzalez` Worker through Cloudflare Workers Builds, Cloudflare's own GitHub connection. There is no GitHub Actions workflow.
 
 ## Scope for this project
 - Use only this repo's tokens, fonts and assets. Never pull in Nativo or Apostrophe Software styles.
